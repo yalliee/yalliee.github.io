@@ -3,35 +3,36 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Simulation MATLAB d’un mini-réseau de chaleur : loi d’eau, plancher chauffant, dynamique thermique et appel de puissance.">
-    <title>Simulation d’un réseau de chaleur — Imran Fagbemi</title>
+    <meta name="description" content="Simulation MATLAB d’un mini-réseau de chaleur : correction du modèle, loi d’eau, inertie et sensibilité aux réglages.">
+    <title>Mini-réseau de chaleur — Imran Fagbemi</title>
     <link rel="stylesheet" href="../styles.css">
   </head>
   <body>
     <header class="site-header">
       <a class="wordmark" href="../index.html" aria-label="Retour à l’accueil">IF<span>.</span></a>
-      <a class="header-focus" href="../index.html#contact">Stage EnR · 6 mois · février 2027</a>
+      <a class="header-focus" href="../index.html#contact">Stage de 6 mois dès février 2027</a>
       <nav aria-label="Navigation principale"><a href="../index.html#a-propos">À propos</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#projets">Projets</a><a href="../index.html#engagements">Engagements</a><a href="../index.html#contact">Contact</a></nav>
-      <a class="header-cta" href="../CV_Fagbemi_Imran_2027.pdf" target="_blank" rel="noreferrer">Voir mon CV <span aria-hidden="true">↗</span></a>
+      <a class="header-cta" href="../CV_Fagbemi_Imran_2027.pdf" target="_blank" rel="noreferrer">Voir mon CV</a>
     </header>
     <main>
-      <section class="project-hero section-wrap">
+      <section class="project-hero wrap">
         <a class="back-link" href="../index.html#projets">← Retour aux projets</a>
-        <p class="eyebrow">Étude de réseau de chaleur · MATLAB</p>
-        <h1>Modélisation MATLAB d’un plancher chauffant <span>régulé par loi d’eau.</span></h1>
-        <p class="project-lead">Exercice de modélisation sous MATLAB : comment la météo parisienne, l’inertie de deux bâtiments et la régulation d’un plancher chauffant influencent-elles la puissance appelée&nbsp;?</p>
-        <figure class="project-image" id="photos">
-          <img src="../assets/puissance-reseau-chaleur.png" alt="Courbe annuelle de puissance thermique appelée par la simulation">
-          <figcaption>Puissance thermique appelée au cours de l’année simulée par le modèle de référence.</figcaption>
+        <p class="eyebrow">Simulation thermique sous MATLAB</p>
+        <h1>Fiabiliser le modèle d’un mini-réseau <span>de chaleur.</span></h1>
+        <p class="project-lead">Une centrale alimente deux bâtiments identiques par un plancher chauffant. J’ai simulé une année de fonctionnement sous MATLAB, trouvé pourquoi le modèle surchauffait, puis mesuré quels réglages comptent vraiment.</p>
+        <p class="tools"><span><img src="../assets/logiciels/matlab.svg" alt="" width="22" height="22">MATLAB</span></p>
+        <figure class="project-image project-image-contained" id="photos">
+          <img src="../assets/chaleur-temperature-fr.svg" alt="Température intérieure simulée sur un an : le modèle de départ monte jusqu’à 25 °C en hiver, le modèle corrigé se stabilise à 18,8 °C pour une consigne de 19 °C" width="720" height="360">
+          <figcaption>Température d’un bâtiment avant et après correction, calculée à partir de mes scripts.</figcaption>
         </figure>
       </section>
-      <section class="section-wrap project-body">
+      <section class="wrap project-body">
         <div class="project-main">
           <section class="project-section">
-            <p class="eyebrow">Pourquoi cette modélisation ?</p>
-            <h2>Simuler la régulation du plancher chauffant et la puissance appelée</h2>
-            <p>Dans cet exercice, la production thermique alimente deux bâtiments par un réseau primaire et des planchers chauffants. La source de chaleur n’est pas imposée et les pertes dans les canalisations sont négligées : il s’agit d’un modèle pédagogique simplifié, pas du dimensionnement d’un réseau réel.</p>
-            <p>La question étudiée est celle de la demande : comment la météo de Paris, les caractéristiques thermiques des bâtiments et la loi d’eau influencent-elles les températures intérieures et les appels de puissance au fil de l’année&nbsp;?</p>
+            <p class="eyebrow">Pourquoi cette modélisation ?</p>
+            <h2>Comprendre la régulation d’un plancher chauffant</h2>
+            <p>Dans cet exercice, la production thermique alimente deux bâtiments par un réseau primaire et des planchers chauffants. La source de chaleur n’est pas imposée et les pertes dans les canalisations sont négligées : il s’agit d’un modèle pédagogique simplifié, pas du dimensionnement d’un réseau réel.</p>
+            <p>La question étudiée est celle de la demande : comment la météo de Paris, les caractéristiques thermiques des bâtiments et la loi d’eau influencent-elles les températures intérieures et les appels de puissance au fil de l’année&nbsp;?</p>
           </section>
           <section class="project-section">
             <p class="eyebrow">Démarche</p>
@@ -45,26 +46,32 @@
             </ul>
           </section>
           <section class="project-section">
-            <p class="eyebrow">Résultat notable</p>
-            <h2>Le scénario de référence atteint un pic de 1,27 kW</h2>
-            <div class="result-banner"><strong>1,27 kW</strong><span>pic de puissance thermique appelé dans le scénario de référence</span></div>
-            <p>J’ai écrit les scripts MATLAB pour comparer l’inertie et les déperditions, simuler les régimes hydrauliques, puis tester des variantes de régulation thermostatique. Cette valeur est celle du modèle simplifié, sous ses hypothèses de calcul.</p>
+            <p class="eyebrow">Résultats notables</p>
+            <h2>Une surchauffe inexpliquée, une erreur trouvée et corrigée</h2>
+            <p class="result">En hiver, la température intérieure passe de 25 °C à 18,8 °C, pour une consigne de 19 °C.</p>
+            <p>Le modèle de départ chauffait le bâtiment jusqu’à 25 °C. En reprenant le bilan de puissance, j’ai vu que la chaleur du plancher y était comptée deux fois : une fois côté eau, une fois côté air. Le débit de ventilation, de 4 kg/s, était aussi irréaliste ; je l’ai ramené à une valeur courante. Le modèle corrigé se stabilise à 18,8 °C.</p>
+            <ul class="detail-list">
+              <li><strong>Débit d’eau : le réglage dominant.</strong> Le doubler fait passer la pointe de 1,4 à 2,4 kW par bâtiment et la température à 21 °C.</li>
+              <li><strong>Consigne variable : un gain limité.</strong> Une montée progressive réduit la pointe de 2,4 %, alors qu’un créneau brutal l’aggrave.</li>
+              <li><strong>Inertie : un bâtiment très lent.</strong> Sa constante de temps est de 38 jours, ce qui explique que la consigne journalière agisse si peu.</li>
+            </ul>
+            <p>Le modèle reste simplifié : il ignore les apports solaires, les occupants et le rayonnement du plancher.</p>
           </section>
           <section class="project-section">
             <p class="eyebrow">Livrables</p>
             <p>Les scripts MATLAB, le rapport de modélisation et les figures de simulation documentent les hypothèses et les variantes. Des éléments complémentaires peuvent être transmis sur demande par e-mail.</p>
-            <a class="button button-dark" href="mailto:imran.fagbemi@edu.esiee.fr?subject=Demande%20de%20d%C3%A9tails%20sur%20la%20simulation%20du%20r%C3%A9seau%20de%20chaleur">Demander les détails du projet <span aria-hidden="true">↗</span></a>
+            <a class="button button-dark" href="mailto:imran.fagbemi@edu.esiee.fr?subject=Demande%20de%20d%C3%A9tails%20sur%20la%20simulation%20du%20r%C3%A9seau%20de%20chaleur">Demander les détails du projet</a>
           </section>
         </div>
         <aside class="project-aside">
-          <div class="aside-card"><span>Cadre</span><strong>Exercice de modélisation thermique · MATLAB</strong></div>
-          <div class="aside-card"><span>Thèmes</span><strong>Réseau de chaleur · loi d’eau · plancher chauffant · inertie</strong></div>
-          <div class="aside-card"><span>Contributions</span><strong>Modèle horaire · analyses de sensibilité · variantes de régulation</strong></div>
-          <div class="aside-card"><span>Livrables</span><strong>Scripts MATLAB · rapport · figures de simulation</strong></div>
-          <a class="aside-card aside-link" href="#photos"><span>Photos</span><strong>Courbe annuelle de puissance du modèle</strong></a>
+          <div class="aside-card"><span>Cadre</span><strong>Travail pratique à trois, 8 760 heures simulées</strong></div>
+          <div class="aside-card"><span>Thèmes</span><strong>Réseau de chaleur, plancher chauffant, loi d’eau, inertie</strong></div>
+          <div class="aside-card"><span>Contributions</span><strong>Modèle horaire, analyses de sensibilité, variantes de régulation</strong></div>
+          <div class="aside-card"><span>Livrables</span><strong>Scripts MATLAB, rapport, figures de simulation</strong></div>
+          <a class="aside-card aside-link" href="#photos"><span>Visuel</span><strong>Température avant et après correction</strong></a>
         </aside>
       </section>
     </main>
-    <footer class="site-footer section-wrap"><span>© 2026 Imran Fagbemi</span><a href="../index.html#projets">Tous les projets ↑</a><span><a href="../index.html#contact">Me contacter</a></span></footer>
+    <footer class="site-footer wrap"><span>© 2026 Imran Fagbemi</span><a href="../index.html#projets">Tous les projets</a><span><a href="../index.html#contact">Me contacter</a></span></footer>
   </body>
 </html>
